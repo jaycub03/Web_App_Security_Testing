@@ -1,0 +1,64 @@
+# Web Application Security Testing 
+
+**Tool Used:** OWASP ZAP  
+**Target:** DVWA (Local) – http://localhost:8080  
+**Method:** automated Spider + active Scan  
+
+---
+
+## Finding 1 — Potential CrossSite Scripting (XSS)
+
+**Risk Level:** Informational  
+
+**Description:**  
+OWASP ZAP detected user-controlled input reflected inside an HTML attribute. This indicates a potential Cross-Site Scripting (XSS) injection point.
+
+**Impact:**  
+If exploited, attackers could inject malicious JavaScript into the application, potentially allowing session theft, page manipulation, or data exfiltration.
+
+**Evidence:**  
+User input appeared in the HTML attribute without proper encoding (see ZAP evidence screenshot).
+
+**Mitigation:**  
+- Validate and sanitize all user input  
+- Encode output before rendering in HTML  
+- Implement Content Security Policy (CSP)  
+
+---
+
+## Finding 2 — Missing Content Security Policy
+
+**Risk Level:** Low  
+
+**Description:**  
+The application does not define a Content Security Policy header, which helps prevent XSS and other injection attacks.
+
+**Impact:**  
+Without CSP, browsers may execute unauthorized scripts, increasing risk of XSS and content injection.
+
+**Mitigation:**  
+- Add a Content-Security-Policy header  
+- Restrict script sources and inline script execution  
+
+---
+
+## Finding 3 — Information Disclosure in URL
+
+**Risk Level:** Low  
+
+**Description:**  
+Sensitive information was observed in URL parameters during testing.
+
+**Impact:**  
+Sensitive data in URLs can be exposed through logs, browser history, or referrer headers.
+
+**Mitigation:**  
+- Avoid passing sensitive data in URLs  
+- Use secure session handling instead  
+- Use POST requests when transmitting sensitive data  
+
+---
+
+## Summary
+
+This scan identified multiple low-risk security issues and one potential XSS injection point. While no critical vulnerabilities were confirmed, these findings demonstrate areas where secure coding practices and proper security headers can improve the application's security posture.
