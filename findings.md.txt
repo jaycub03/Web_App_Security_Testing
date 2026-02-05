@@ -19,6 +19,11 @@ If exploited, attackers could inject malicious JavaScript into the application, 
 **Evidence:**  
 User input appeared in the HTML attribute without proper encoding (see ZAP evidence screenshot).
 
+##Manual Verification
+The potential XSS finding was manually validated using a reflected XSS payload:
+<script>alert(1)</script>
+the payload executed successfully and triggered a browser alert, confirming a client side script injection vulnerability.
+
 **Mitigation:**  
 - Validate and sanitize all user input  
 - Encode output before rendering in HTML  
@@ -62,3 +67,4 @@ Sensitive data in URLs can be exposed through logs, browser history, or referrer
 ## Summary
 
 This scan identified multiple low-risk security issues and one potential XSS injection point. While no critical vulnerabilities were confirmed, these findings demonstrate areas where secure coding practices and proper security headers can improve the application's security posture.
+
